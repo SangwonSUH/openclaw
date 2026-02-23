@@ -56,8 +56,10 @@ if [[ ! -f "$in" ]]; then
   exit 1
 fi
 
-if [[ "${OPENAI_API_KEY:-}" == "" ]]; then
-  echo "Missing OPENAI_API_KEY" >&2
+base_url="${WHISPER_ENDPOINT:-https://api.openai.com}"
+
+if [[ "$base_url" == "https://api.openai.com" ]] && [[ "${OPENAI_API_KEY:-}" == "" ]]; then
+  echo "Missing OPENAI_API_KEY (not required when WHISPER_ENDPOINT is set)" >&2
   exit 1
 fi
 
@@ -72,8 +74,8 @@ fi
 
 mkdir -p "$(dirname "$out")"
 
-curl -sS https://api.openai.com/v1/audio/transcriptions \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
+curl -sS "${base_url}/v1/audio/transcriptions" \
+  ${OPENAI_API_KEY:+-H "Authorization: Bearer $OPENAI_API_KEY"} \
   -H "Accept: application/json" \
   -F "file=@${in}" \
   -F "model=${model}" \

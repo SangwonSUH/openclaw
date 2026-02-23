@@ -36,6 +36,7 @@ export type SkillStatusEntry = {
   baseDir: string;
   skillKey: string;
   primaryEnv?: string;
+  optionalEnv?: string[];
   emoji?: string;
   homepage?: string;
   always: boolean;
@@ -211,6 +212,7 @@ function buildSkillStatus(
     baseDir: entry.skill.baseDir,
     skillKey,
     primaryEnv: entry.metadata?.primaryEnv,
+    optionalEnv: entry.metadata?.optionalEnv,
     emoji,
     homepage,
     always,

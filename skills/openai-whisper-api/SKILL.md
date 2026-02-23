@@ -9,6 +9,7 @@ metadata:
         "emoji": "☁️",
         "requires": { "bins": ["curl"], "env": ["OPENAI_API_KEY"] },
         "primaryEnv": "OPENAI_API_KEY",
+        "optionalEnv": ["WHISPER_ENDPOINT"],
       },
   }
 ---
@@ -35,6 +36,20 @@ Defaults:
 {baseDir}/scripts/transcribe.sh /path/to/audio.m4a --language en
 {baseDir}/scripts/transcribe.sh /path/to/audio.m4a --prompt "Speaker names: Peter, Daniel"
 {baseDir}/scripts/transcribe.sh /path/to/audio.m4a --json --out /tmp/transcript.json
+```
+
+## Custom endpoint
+
+Set `WHISPER_ENDPOINT` to point at any OpenAI-compatible transcription server (e.g. a local [whisper.cpp](https://github.com/ggml-org/whisper.cpp) instance). When set, `OPENAI_API_KEY` is not required.
+
+```json5
+{
+  skills: {
+    "openai-whisper-api": {
+      env: { WHISPER_ENDPOINT: "http://localhost:8080" },
+    },
+  },
+}
 ```
 
 ## API key

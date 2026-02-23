@@ -15,6 +15,7 @@ export type SkillsProps = {
   error: string | null;
   filter: string;
   edits: Record<string, string>;
+  envEdits: Record<string, string>;
   busyKey: string | null;
   messages: SkillMessageMap;
   onFilterChange: (next: string) => void;
@@ -22,6 +23,8 @@ export type SkillsProps = {
   onToggle: (skillKey: string, enabled: boolean) => void;
   onEdit: (skillKey: string, value: string) => void;
   onSaveKey: (skillKey: string) => void;
+  onEditEnv: (skillKey: string, envName: string, value: string) => void;
+  onSaveEnv: (skillKey: string, envName: string) => void;
   onInstall: (skillKey: string, name: string, installId: string) => void;
 };
 
@@ -184,6 +187,36 @@ function renderSkill(skill: SkillStatusEntry, props: SkillsProps) {
                 Save key
               </button>
             `
+            : nothing
+        }
+        ${
+          skill.optionalEnv && skill.optionalEnv.length > 0
+            ? skill.optionalEnv.map(
+                (envName) => html`
+                  <div class="field" style="margin-top: 10px;">
+                    <span>${envName}</span>
+                    <input
+                      type="text"
+                      .value=${props.envEdits[`${skill.skillKey}:${envName}`] ?? ""}
+                      placeholder="optional"
+                      @input=${(e: Event) =>
+                        props.onEditEnv(
+                          skill.skillKey,
+                          envName,
+                          (e.target as HTMLInputElement).value,
+                        )}
+                    />
+                  </div>
+                  <button
+                    class="btn primary"
+                    style="margin-top: 8px;"
+                    ?disabled=${busy}
+                    @click=${() => props.onSaveEnv(skill.skillKey, envName)}
+                  >
+                    Save
+                  </button>
+                `,
+              )
             : nothing
         }
       </div>

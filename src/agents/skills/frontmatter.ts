@@ -88,6 +88,7 @@ export function resolveOpenClawMetadata(
   const requires = resolveOpenClawManifestRequires(metadataObj);
   const install = resolveOpenClawManifestInstall(metadataObj, parseInstallSpec);
   const osRaw = resolveOpenClawManifestOs(metadataObj);
+  const optionalEnv = normalizeStringList(metadataObj.optionalEnv);
   return {
     always: typeof metadataObj.always === "boolean" ? metadataObj.always : undefined,
     emoji: typeof metadataObj.emoji === "string" ? metadataObj.emoji : undefined,
@@ -96,6 +97,7 @@ export function resolveOpenClawMetadata(
     primaryEnv: typeof metadataObj.primaryEnv === "string" ? metadataObj.primaryEnv : undefined,
     os: osRaw.length > 0 ? osRaw : undefined,
     requires: requires,
+    optionalEnv: optionalEnv.length > 0 ? optionalEnv : undefined,
     install: install.length > 0 ? install : undefined,
   };
 }

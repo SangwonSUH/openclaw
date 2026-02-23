@@ -29,6 +29,7 @@ export type OpenClawSkillMetadata = {
     env?: string[];
     config?: string[];
   };
+  optionalEnv?: string[];
   install?: SkillInstallSpec[];
 };
 

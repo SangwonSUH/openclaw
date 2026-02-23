@@ -59,8 +59,10 @@ import {
   installSkill,
   loadSkills,
   saveSkillApiKey,
+  saveSkillEnv,
   updateSkillEdit,
   updateSkillEnabled,
+  updateSkillEnvEdit,
 } from "./controllers/skills.ts";
 import { icons } from "./icons.ts";
 import { normalizeBasePath, TAB_GROUPS, subtitleForTab, titleForTab } from "./navigation.ts";
@@ -863,6 +865,7 @@ export function renderApp(state: AppViewState) {
                 error: state.skillsError,
                 filter: state.skillsFilter,
                 edits: state.skillEdits,
+                envEdits: state.skillEnvEdits,
                 messages: state.skillMessages,
                 busyKey: state.skillsBusyKey,
                 onFilterChange: (next) => (state.skillsFilter = next),
@@ -870,6 +873,8 @@ export function renderApp(state: AppViewState) {
                 onToggle: (key, enabled) => updateSkillEnabled(state, key, enabled),
                 onEdit: (key, value) => updateSkillEdit(state, key, value),
                 onSaveKey: (key) => saveSkillApiKey(state, key),
+                onEditEnv: (key, envName, value) => updateSkillEnvEdit(state, key, envName, value),
+                onSaveEnv: (key, envName) => saveSkillEnv(state, key, envName),
                 onInstall: (skillKey, name, installId) =>
                   installSkill(state, skillKey, name, installId),
               })

@@ -9,6 +9,7 @@ export type SkillsState = {
   skillsError: string | null;
   skillsBusyKey: string | null;
   skillEdits: Record<string, string>;
+  skillEnvEdits: Record<string, string>;
   skillMessages: SkillMessageMap;
 };
 
@@ -69,6 +70,41 @@ export async function loadSkills(state: SkillsState, options?: LoadSkillsOptions
 
 export function updateSkillEdit(state: SkillsState, skillKey: string, value: string) {
   state.skillEdits = { ...state.skillEdits, [skillKey]: value };
+}
+
+export function updateSkillEnvEdit(
+  state: SkillsState,
+  skillKey: string,
+  envName: string,
+  value: string,
+) {
+  state.skillEnvEdits = { ...state.skillEnvEdits, [`${skillKey}:${envName}`]: value };
+}
+
+export async function saveSkillEnv(state: SkillsState, skillKey: string, envName: string) {
+  if (!state.client || !state.connected) {
+    return;
+  }
+  state.skillsBusyKey = skillKey;
+  state.skillsError = null;
+  try {
+    const value = state.skillEnvEdits[`${skillKey}:${envName}`] ?? "";
+    await state.client.request("skills.update", { skillKey, env: { [envName]: value } });
+    await loadSkills(state);
+    setSkillMessage(state, skillKey, {
+      kind: "success",
+      message: `${envName} saved`,
+    });
+  } catch (err) {
+    const message = getErrorMessage(err);
+    state.skillsError = message;
+    setSkillMessage(state, skillKey, {
+      kind: "error",
+      message,
+    });
+  } finally {
+    state.skillsBusyKey = null;
+  }
 }
 
 export async function updateSkillEnabled(state: SkillsState, skillKey: string, enabled: boolean) {

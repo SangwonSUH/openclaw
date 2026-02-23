@@ -596,6 +596,7 @@ export type SkillStatusEntry = {
   skillKey: string;
   bundled?: boolean;
   primaryEnv?: string;
+  optionalEnv?: string[];
   emoji?: string;
   homepage?: string;
   always: boolean;
